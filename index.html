@@ -961,11 +961,14 @@
     customAudioPlayer.loop = true;
 
     const DEV_PASSCODE = "hajjdev2026";
-    const BGM_TRACKS = [
-      { name: "Talbiah Harmoni (Sintesis)", type: "synth", notes: [261.63, 293.66, 329.63, 392.00, 329.63, 293.66] }
-    ];
-    let isBgmDevAuthorized = false;
-
+const BGM_TRACKS = [
+  {
+    name: "La Tahzan - Instrument Beat (Maher Zain)",
+    type: "file",
+    url: "./La%20Tahzan%20_%20INSTRUMENT%20BEAT%20%20%20Maher%20Zain.m4a"
+  }
+];
+let isBgmDevAuthorized = false;
     function ensureAudioCtx() {
       if (!audioCtx && (window.AudioContext || window.webkitAudioContext)) {
         audioCtx = new (window.AudioContext || window.webkitAudioContext)();
