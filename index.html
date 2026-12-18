@@ -5022,102 +5022,178 @@
     }
 
     // --- SIJIL AKHIR (POSTER VISUAL BERBINGKAI EMAS & HIJAU UNTUK GMAIL) ---
-    function drawCertificatePosterCanvas() {
-      const canvas = document.getElementById("certificate-poster-canvas");
-      if (!canvas) return null;
-      const ctx = canvas.getContext("2d");
-      const w = canvas.width;
-      const h = canvas.height;
 
-      const honorific = appState.gender === "ikhwan" ? "Haji" : "hajjah";
-      const cleanName = appState.pilgrimName.replace(/^(Haji|hajjah)\s+/i, "");
-      const fullRecipient = `${honorific} ${cleanName}`;
+function drawCertificatePosterCanvas() {
+  const canvas = document.getElementById("certificate-poster-canvas");
+  if (!canvas) return null;
 
-      ctx.fillStyle = "#FAF3E3";
-      ctx.fillRect(0, 0, w, h);
+  const ctx = canvas.getContext("2d");
+  const w = canvas.width;
+  const h = canvas.height;
 
-      ctx.strokeStyle = "#245C36";
-      ctx.lineWidth = 18;
-      ctx.strokeRect(18, 18, w - 36, h - 36);
+  const honorific = appState.gender === "ikhwan" ? "Haji" : "Hajjah";
+  const cleanName = appState.pilgrimName.replace(/^(Haji|Hajjah)\s+/i, "");
+  const fullRecipient = `${honorific} ${cleanName}`;
 
-      ctx.strokeStyle = "#E59A38";
-      ctx.lineWidth = 6;
-      ctx.strokeRect(36, 36, w - 72, h - 72);
+  // Latar belakang
+  ctx.fillStyle = "#F8F1DF";
+  ctx.fillRect(0, 0, w, h);
 
-      ctx.fillStyle = "#245C36";
-      ctx.fillRect(54, 54, w - 108, 105);
+  // Bingkai hijau dan emas
+  ctx.strokeStyle = "#174B35";
+  ctx.lineWidth = 16;
+  ctx.strokeRect(16, 16, w - 32, h - 32);
 
-      ctx.fillStyle = "#1E1E1E";
-      ctx.fillRect(85, 72, 64, 68);
-      ctx.fillStyle = "#E5A93B";
-      ctx.fillRect(85, 86, 64, 10);
-      ctx.fillRect(126, 108, 14, 32);
+  ctx.strokeStyle = "#C99A42";
+  ctx.lineWidth = 4;
+  ctx.strokeRect(34, 34, w - 68, h - 68);
 
-      ctx.fillStyle = "#FDE68A";
-      ctx.font = "bold 28px 'Plus Jakarta Sans', sans-serif";
-      ctx.textAlign = "center";
-      ctx.fillText("SIJIL KELULUSAN SIMULASI MANASIK HAJI", w / 2 + 25, 102);
+  ctx.strokeStyle = "#174B35";
+  ctx.lineWidth = 1.5;
+  ctx.strokeRect(43, 43, w - 86, h - 86);
 
-      ctx.fillStyle = "#FFFFFF";
-      ctx.font = "600 15px 'Plus Jakarta Sans', sans-serif";
-      ctx.fillText("PORTAL DAN SIMULASI HAJI 3D • LABBAIK LEAP", w / 2 + 25, 134);
+  // Hiasan penjuru
+  function drawCorner(x, y, sx, sy) {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.scale(sx, sy);
+    ctx.strokeStyle = "#C99A42";
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.moveTo(0, 35);
+    ctx.lineTo(0, 0);
+    ctx.lineTo(35, 0);
+    ctx.moveTo(8, 25);
+    ctx.lineTo(8, 8);
+    ctx.lineTo(25, 8);
+    ctx.stroke();
+    ctx.restore();
+  }
 
-      ctx.fillStyle = "#E59A38";
-      ctx.beginPath();
-      ctx.roundRect(w / 2 - 110, 182, 220, 34, 17);
-      ctx.fill();
-      ctx.fillStyle = "#2C1D11";
-      ctx.font = "bold 15px 'Plus Jakarta Sans', sans-serif";
-      ctx.fillText(`ANUGERAH GELARAN: ${honorific.toUpperCase()}`, w / 2, 204);
+  drawCorner(48, 48, 1, 1);
+  drawCorner(w - 48, 48, -1, 1);
+  drawCorner(48, h - 48, 1, -1);
+  drawCorner(w - 48, h - 48, -1, -1);
 
-      ctx.fillStyle = "#4A2E16";
-      ctx.font = "600 17px 'Plus Jakarta Sans', sans-serif";
-      ctx.fillText("Dengan penuh rasa kesyukuran, sijil ini dianugerahkan kepada:", w / 2, 252);
+  // Bahagian tajuk
+  ctx.fillStyle = "#174B35";
+  ctx.fillRect(58, 58, w - 116, 112);
 
-      ctx.fillStyle = "#FFFFFF";
-      ctx.strokeStyle = "#E59A38";
-      ctx.lineWidth = 4;
-      ctx.beginPath();
-      ctx.roundRect(140, 272, w - 280, 68, 16);
-      ctx.fill();
-      ctx.stroke();
+  ctx.textAlign = "center";
+  ctx.fillStyle = "#E8C77B";
+  ctx.font = "bold 15px 'Plus Jakarta Sans', sans-serif";
+  ctx.fillText("LABBAIK LEAP", w / 2, 84);
 
-      ctx.fillStyle = "#245C36";
-      ctx.font = "bold 34px 'Plus Jakarta Sans', sans-serif";
-      ctx.fillText(fullRecipient, w / 2, 318);
+  ctx.fillStyle = "#FFFFFF";
+  ctx.font = "bold 27px 'Plus Jakarta Sans', sans-serif";
+  ctx.fillText("SIJIL KELULUSAN", w / 2, 119);
 
-      ctx.fillStyle = "#2C1D11";
-      ctx.font = "500 15px 'Plus Jakarta Sans', sans-serif";
-      ctx.fillText("Telah berjaya menyempurnakan kesemua 10 tahap amalan Manasik Haji", w / 2, 374);
-      ctx.fillText("(Miqat, Tawaf, Sa'i, Tarwiyah Mina, Wukuf Arafah, Muzdalifah, Jamrah, Tahallul & Tawaf Wada')", w / 2, 398);
+  ctx.fillStyle = "#F4D68D";
+  ctx.font = "bold 19px 'Plus Jakarta Sans', sans-serif";
+  ctx.fillText("SIMULASI MANASIK HAJI", w / 2, 146);
 
-      ctx.fillStyle = "#EDF5E8";
-      ctx.strokeStyle = "#245C36";
-      ctx.lineWidth = 2.5;
-      ctx.beginPath();
-      ctx.roundRect(120, 422, w - 240, 86, 14);
-      ctx.fill();
-      ctx.stroke();
+  // Hiasan garisan
+  ctx.strokeStyle = "#C99A42";
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.moveTo(300, 185);
+  ctx.lineTo(600, 185);
+  ctx.stroke();
 
-      ctx.fillStyle = "#1E4620";
-      ctx.font = "bold 24px 'Amiri', serif";
-      ctx.fillText("حَجًّا مَبْرُورًا وَسَعْيًا مَشْكُورًا وَذَنْبًا مَغْفُورًا", w / 2, 460);
+  // Ayat pengiktirafan
+  ctx.fillStyle = "#61472B";
+  ctx.font = "17px 'Plus Jakarta Sans', sans-serif";
+  ctx.fillText(
+    "Dengan penuh rasa kesyukuran, sijil ini dianugerahkan kepada:",
+    w / 2, 222
+  );
 
-      ctx.fillStyle = "#245C36";
-      ctx.font = "italic 14px 'Plus Jakarta Sans', sans-serif";
-      ctx.fillText("Semoga dikurniakan Haji yang Mabrur, Sa'i yang disyukuri, dan dosa yang diampuni.", w / 2, 492);
+  // Ruang nama
+  ctx.fillStyle = "#FFFFFF";
+  ctx.strokeStyle = "#C99A42";
+  ctx.lineWidth = 3;
+  ctx.beginPath();
+  ctx.roundRect(145, 242, w - 290, 66, 12);
+  ctx.fill();
+  ctx.stroke();
 
-      const todayStr = new Date().toLocaleDateString(LL_I18N.lang === "en" ? "en-GB" : "ms-MY", { day: "numeric", month: "long", year: "numeric" });
-      ctx.fillStyle = "#4A2E16";
-      ctx.font = "bold 14px 'Plus Jakarta Sans', sans-serif";
-      ctx.textAlign = "left";
-      ctx.fillText(`Tarikh Lulus: ${todayStr}`, 80, 550);
+  ctx.fillStyle = "#174B35";
+  ctx.font = "bold 34px 'Plus Jakarta Sans', sans-serif";
+  ctx.fillText(fullRecipient, w / 2, 285);
 
-      ctx.textAlign = "right";
-      ctx.fillText("Disahkan Oleh: Panel Edukasi LABBAIK LEAP", w - 80, 550);
+  // Penerangan kelulusan
+  ctx.fillStyle = "#493822";
+  ctx.font = "15px 'Plus Jakarta Sans', sans-serif";
+  ctx.fillText(
+    "Telah berjaya menyempurnakan kesemua 10 tahap amalan Manasik Haji",
+    w / 2, 343
+  );
 
-      return canvas;
-    }
+  ctx.font = "12px 'Plus Jakarta Sans', sans-serif";
+  ctx.fillText(
+    "(Miqat, Tawaf, Sa'i, Tarwiyah Mina, Wukuf Arafah, Muzdalifah,",
+    w / 2, 365
+  );
+  ctx.fillText(
+    "Jamrah, Tahallul dan Tawaf Wada')",
+    w / 2, 383
+  );
+
+  // Panel doa
+  ctx.fillStyle = "#EAF0E4";
+  ctx.strokeStyle = "#8A9E70";
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.roundRect(120, 405, w - 240, 82, 12);
+  ctx.fill();
+  ctx.stroke();
+
+  ctx.fillStyle = "#174B35";
+  ctx.font = "bold 25px 'Amiri', serif";
+  ctx.fillText(
+    "حَجًّا مَبْرُورًا وَسَعْيًا مَشْكُورًا وَذَنْبًا مَغْفُورًا",
+    w / 2, 440
+  );
+
+  ctx.fillStyle = "#536344";
+  ctx.font = "italic 12px 'Plus Jakarta Sans', sans-serif";
+  ctx.fillText(
+    "Semoga dikurniakan Haji yang Mabrur, Sa'i yang disyukuri,",
+    w / 2, 462
+  );
+  ctx.fillText(
+    "dan dosa yang diampuni.",
+    w / 2, 478
+  );
+
+  // Tarikh automatik
+  const todayStr = new Date().toLocaleDateString(
+    LL_I18N.lang === "en" ? "en-GB" : "ms-MY",
+    { day: "numeric", month: "long", year: "numeric" }
+  );
+
+  ctx.fillStyle = "#493822";
+  ctx.font = "bold 12px 'Plus Jakarta Sans', sans-serif";
+  ctx.textAlign = "left";
+  ctx.fillText(`Tarikh Lulus: ${todayStr}`, 75, 535);
+
+  ctx.textAlign = "right";
+  ctx.fillText(
+    "Disahkan Oleh: Panel Edukasi LABBAIK LEAP",
+    w - 75, 535
+  );
+
+  // Hiasan Kaabah ringkas
+  ctx.fillStyle = "#202020";
+  ctx.fillRect(420, 550, 60, 38);
+  ctx.fillStyle = "#D5A642";
+  ctx.fillRect(420, 558, 60, 6);
+  ctx.fillStyle = "#F5D98B";
+  ctx.fillRect(433, 550, 3, 38);
+
+  return canvas;
+}
+
 
     function downloadCertificatePoster() {
       const canvas = drawCertificatePosterCanvas();
