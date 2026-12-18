@@ -5023,148 +5023,61 @@
 
     // --- SIJIL AKHIR (POSTER VISUAL BERBINGKAI EMAS & HIJAU UNTUK GMAIL) ---
 
-function drawCertificatePosterCanvas() {
+
+async function drawCertificatePosterCanvas() {
   const canvas = document.getElementById("certificate-poster-canvas");
   if (!canvas) return null;
 
   const ctx = canvas.getContext("2d");
+
+  // Gunakan template PNG dari GitHub
+  const template = new Image();
+  template.src = "./template-sijil-labbaik-leap.png";
+
+  await new Promise((resolve, reject) => {
+    template.onload = resolve;
+    template.onerror = reject;
+  });
+
+  canvas.width = template.naturalWidth;
+  canvas.height = template.naturalHeight;
+
   const w = canvas.width;
   const h = canvas.height;
 
+  // Letakkan template sebagai latar
+  ctx.drawImage(template, 0, 0, w, h);
+
   const honorific = appState.gender === "ikhwan" ? "Haji" : "Hajjah";
-  const cleanName = appState.pilgrimName.replace(/^(Haji|Hajjah)\s+/i, "");
+  const cleanName = (appState.pilgrimName || "Nama Peserta")
+    .replace(/^(Haji|Hajjah)\s+/i, "");
   const fullRecipient = `${honorific} ${cleanName}`;
 
-  // Latar belakang
-  ctx.fillStyle = "#F8F1DF";
-  ctx.fillRect(0, 0, w, h);
-
-  // Bingkai hijau dan emas
-  ctx.strokeStyle = "#174B35";
-  ctx.lineWidth = 16;
-  ctx.strokeRect(16, 16, w - 32, h - 32);
-
-  ctx.strokeStyle = "#C99A42";
-  ctx.lineWidth = 4;
-  ctx.strokeRect(34, 34, w - 68, h - 68);
-
-  ctx.strokeStyle = "#174B35";
-  ctx.lineWidth = 1.5;
-  ctx.strokeRect(43, 43, w - 86, h - 86);
-
-  // Hiasan penjuru
-  function drawCorner(x, y, sx, sy) {
-    ctx.save();
-    ctx.translate(x, y);
-    ctx.scale(sx, sy);
-    ctx.strokeStyle = "#C99A42";
-    ctx.lineWidth = 3;
-    ctx.beginPath();
-    ctx.moveTo(0, 35);
-    ctx.lineTo(0, 0);
-    ctx.lineTo(35, 0);
-    ctx.moveTo(8, 25);
-    ctx.lineTo(8, 8);
-    ctx.lineTo(25, 8);
-    ctx.stroke();
-    ctx.restore();
-  }
-
-  drawCorner(48, 48, 1, 1);
-  drawCorner(w - 48, 48, -1, 1);
-  drawCorner(48, h - 48, 1, -1);
-  drawCorner(w - 48, h - 48, -1, -1);
-
-  // Bahagian tajuk
-  ctx.fillStyle = "#174B35";
-  ctx.fillRect(58, 58, w - 116, 112);
-
   ctx.textAlign = "center";
-  ctx.fillStyle = "#E8C77B";
-  ctx.font = "bold 15px 'Plus Jakarta Sans', sans-serif";
-  ctx.fillText("LABBAIK LEAP", w / 2, 84);
+  ctx.textBaseline = "middle";
 
-  ctx.fillStyle = "#FFFFFF";
-  ctx.font = "bold 27px 'Plus Jakarta Sans', sans-serif";
-  ctx.fillText("SIJIL KELULUSAN", w / 2, 119);
-
-  ctx.fillStyle = "#F4D68D";
-  ctx.font = "bold 19px 'Plus Jakarta Sans', sans-serif";
-  ctx.fillText("SIMULASI MANASIK HAJI", w / 2, 146);
-
-  // Hiasan garisan
-  ctx.strokeStyle = "#C99A42";
-  ctx.lineWidth = 2;
+  // Tukar gelaran pada kotak emas
+  ctx.fillStyle = "#EFC66B";
   ctx.beginPath();
-  ctx.moveTo(300, 185);
-  ctx.lineTo(600, 185);
-  ctx.stroke();
-
-  // Ayat pengiktirafan
-  ctx.fillStyle = "#61472B";
-  ctx.font = "17px 'Plus Jakarta Sans', sans-serif";
-  ctx.fillText(
-    "Dengan penuh rasa kesyukuran, sijil ini dianugerahkan kepada:",
-    w / 2, 222
-  );
-
-  // Ruang nama
-  ctx.fillStyle = "#FFFFFF";
-  ctx.strokeStyle = "#C99A42";
-  ctx.lineWidth = 3;
-  ctx.beginPath();
-  ctx.roundRect(145, 242, w - 290, 66, 12);
+  ctx.roundRect(w * 0.34, h * 0.278, w * 0.32, h * 0.065, 28);
   ctx.fill();
-  ctx.stroke();
 
+  ctx.fillStyle = "#513719";
+  ctx.font = `bold ${w * 0.025}px 'Plus Jakarta Sans', sans-serif`;
+  ctx.fillText(
+    `ANUGERAH GELARAN: ${honorific.toUpperCase()}`,
+    w / 2,
+    h * 0.312
+  );
+
+  // Tutup nama contoh dalam template
+  ctx.fillStyle = "#FFF8E9";
+  ctx.fillRect(w * 0.115, h * 0.445, w * 0.77, h * 0.09);
+
+  // Masukkan nama peserta
   ctx.fillStyle = "#174B35";
-  ctx.font = "bold 34px 'Plus Jakarta Sans', sans-serif";
-  ctx.fillText(fullRecipient, w / 2, 285);
-
-  // Penerangan kelulusan
-  ctx.fillStyle = "#493822";
-  ctx.font = "15px 'Plus Jakarta Sans', sans-serif";
-  ctx.fillText(
-    "Telah berjaya menyempurnakan kesemua 10 tahap amalan Manasik Haji",
-    w / 2, 343
-  );
-
-  ctx.font = "12px 'Plus Jakarta Sans', sans-serif";
-  ctx.fillText(
-    "(Miqat, Tawaf, Sa'i, Tarwiyah Mina, Wukuf Arafah, Muzdalifah,",
-    w / 2, 365
-  );
-  ctx.fillText(
-    "Jamrah, Tahallul dan Tawaf Wada')",
-    w / 2, 383
-  );
-
-  // Panel doa
-  ctx.fillStyle = "#EAF0E4";
-  ctx.strokeStyle = "#8A9E70";
-  ctx.lineWidth = 2;
-  ctx.beginPath();
-  ctx.roundRect(120, 405, w - 240, 82, 12);
-  ctx.fill();
-  ctx.stroke();
-
-  ctx.fillStyle = "#174B35";
-  ctx.font = "bold 25px 'Amiri', serif";
-  ctx.fillText(
-    "حَجًّا مَبْرُورًا وَسَعْيًا مَشْكُورًا وَذَنْبًا مَغْفُورًا",
-    w / 2, 440
-  );
-
-  ctx.fillStyle = "#536344";
-  ctx.font = "italic 12px 'Plus Jakarta Sans', sans-serif";
-  ctx.fillText(
-    "Semoga dikurniakan Haji yang Mabrur, Sa'i yang disyukuri,",
-    w / 2, 462
-  );
-  ctx.fillText(
-    "dan dosa yang diampuni.",
-    w / 2, 478
-  );
+  ctx.font = `bold ${w * 0.048}px 'Plus Jakarta Sans', sans-serif`;
+  ctx.fillText(fullRecipient, w / 2, h * 0.49);
 
   // Tarikh automatik
   const todayStr = new Date().toLocaleDateString(
@@ -5172,68 +5085,78 @@ function drawCertificatePosterCanvas() {
     { day: "numeric", month: "long", year: "numeric" }
   );
 
-  ctx.fillStyle = "#493822";
-  ctx.font = "bold 12px 'Plus Jakarta Sans', sans-serif";
+  // Tutup tarikh contoh
+  ctx.fillStyle = "#FFF8E9";
+  ctx.fillRect(w * 0.095, h * 0.868, w * 0.30, h * 0.045);
+
   ctx.textAlign = "left";
-  ctx.fillText(`Tarikh Lulus: ${todayStr}`, 75, 535);
-
-  ctx.textAlign = "right";
+  ctx.fillStyle = "#493822";
+  ctx.font = `bold ${w * 0.016}px 'Plus Jakarta Sans', sans-serif`;
   ctx.fillText(
-    "Disahkan Oleh: Panel Edukasi LABBAIK LEAP",
-    w - 75, 535
+    `Tarikh Lulus: ${todayStr}`,
+    w * 0.11,
+    h * 0.897
   );
-
-  // Hiasan Kaabah ringkas
-  ctx.fillStyle = "#202020";
-  ctx.fillRect(420, 550, 60, 38);
-  ctx.fillStyle = "#D5A642";
-  ctx.fillRect(420, 558, 60, 6);
-  ctx.fillStyle = "#F5D98B";
-  ctx.fillRect(433, 550, 3, 38);
 
   return canvas;
 }
 
+async function downloadCertificatePoster() {
+  try {
+    const canvas = await drawCertificatePosterCanvas();
+    if (!canvas) return;
 
-    function downloadCertificatePoster() {
-      const canvas = drawCertificatePosterCanvas();
-      if (!canvas) return;
-      const safeName = (appState.pilgrimName || "Jemaah").replace(/[^a-zA-Z0-9_-]/g, "_");
-      const imgData = canvas.toDataURL("image/png");
+    const safeName = (appState.pilgrimName || "Jemaah")
+      .replace(/[^a-zA-Z0-9_-]/g, "_");
 
-      if (window.jspdf && window.jspdf.jsPDF) {
-        const { jsPDF } = window.jspdf;
-        const pdf = new jsPDF({
-          orientation: "landscape",
-          unit: "px",
-          format: [canvas.width, canvas.height]
-        });
-        pdf.addImage(imgData, "PNG", 0, 0, canvas.width, canvas.height);
-        pdf.save(`Sijil_Manasik_Hajj_${safeName}.pdf`);
-        showToast("📄 Sijil Manasik Hajj (PDF) berjaya dimuat turun!");
-      } else {
-        const link = document.createElement("a");
-        link.download = `Sijil_Manasik_Hajj_${safeName}.png`;
-        link.href = imgData;
-        link.click();
-        showToast("📥 Poster Sijil berjaya dimuat turun!");
-      }
+    const imgData = canvas.toDataURL("image/png");
+
+    if (window.jspdf && window.jspdf.jsPDF) {
+      const { jsPDF } = window.jspdf;
+      const pdf = new jsPDF({
+        orientation: "landscape",
+        unit: "px",
+        format: [canvas.width, canvas.height]
+      });
+
+      pdf.addImage(imgData, "PNG", 0, 0, canvas.width, canvas.height);
+      pdf.save(`Sijil_Labbaik_Leap_${safeName}.pdf`);
+      showToast("Sijil Labbaik Leap berjaya dimuat turun!");
+    } else {
+      const link = document.createElement("a");
+      link.download = `Sijil_Labbaik_Leap_${safeName}.png`;
+      link.href = imgData;
+      link.click();
+      showToast("Sijil Labbaik Leap berjaya dimuat turun!");
     }
+  } catch (error) {
+    console.error(error);
+    showToast("Template sijil gagal dimuatkan. Sila cuba semula.", "gold");
+  }
+}
 
-    function copyCertificatePosterImage() {
-      const canvas = drawCertificatePosterCanvas();
-      if (!canvas) return;
-      if (navigator.clipboard && window.ClipboardItem) {
-        canvas.toBlob((blob) => {
-          if (!blob) return;
-          navigator.clipboard.write([new ClipboardItem({ "image/png": blob })])
-            .then(() => showToast("📋 Gambar poster sijil disalin! Anda boleh tampal (Paste) terus."))
-            .catch(() => showToast("Sila guna butang Muat Turun Sijil (PDF) jika pelayar menyekat salinan gambar.", "gold"));
-        });
-      } else {
-        showToast("Sila guna butang Muat Turun Sijil (PDF) untuk menyimpan sijil.", "gold");
-      }
+async function copyCertificatePosterImage() {
+  try {
+    const canvas = await drawCertificatePosterCanvas();
+    if (!canvas) return;
+
+    if (navigator.clipboard && window.ClipboardItem) {
+      const blob = await new Promise(resolve => canvas.toBlob(resolve, "image/png"));
+      if (!blob) return;
+
+      await navigator.clipboard.write([
+        new ClipboardItem({ "image/png": blob })
+      ]);
+
+      showToast("Gambar sijil berjaya disalin!");
+    } else {
+      showToast("Sila gunakan butang Muat Turun Sijil.", "gold");
     }
+  } catch (error) {
+    console.error(error);
+    showToast("Gagal menyalin gambar sijil.", "gold");
+  }
+}
 
     // --- ADEGAN 3: HARI TARWIYAH & MABIT DI MINA (8 DZULHIJJAH) — 3D ---
     function renderMinaTarwiyahScene(viewport, controls) {
